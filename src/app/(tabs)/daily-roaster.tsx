@@ -6,6 +6,7 @@ import FlightItem from "~/components/FlightItem";
 import Header from "~/components/Header";
 import "~/globals.css";
 import { FlightData, getStoredFlights, syncFlights } from "~/src/storage/data";
+import * as Haptics from "expo-haptics";
 
 export default function DailyRoasterScreen() {
   const [flights, setFlights] = useState<FlightData[]>([]);
@@ -18,7 +19,7 @@ export default function DailyRoasterScreen() {
     const upcomingFlights = data.filter((flight) => {
       // Filter out landed flights
       if (flight.flight_status?.toLowerCase() === "landed") return false;
-      
+
       if (!flight.arrival || !flight.arrival.scheduled) return false;
       const scheduledTime = new Date(flight.arrival.scheduled);
       return scheduledTime.getTime() > now.getTime();
@@ -42,6 +43,7 @@ export default function DailyRoasterScreen() {
     setRefreshing(true);
     await syncFlights(true);
     await loadFlights();
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setRefreshing(false);
   };
   return (

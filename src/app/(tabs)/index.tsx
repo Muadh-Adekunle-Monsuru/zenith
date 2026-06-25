@@ -1,17 +1,20 @@
+import * as Haptics from "expo-haptics";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, RefreshControl, ScrollView, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  RefreshControl,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { fonts } from "~/components/font";
 import Header from "~/components/Header";
 import "~/globals.css";
 import allAirportsData from "~/src/storage/airports.json";
 import {
-  FlightData,
-  getLastFetchTime,
   getNearestHub,
   getStoredFlights,
-  setLastFetchTime,
-  storeFlights,
   syncFlights,
 } from "~/src/storage/data";
 import { getOverheadStatus, OverheadResult } from "~/src/utils/overhead";
@@ -74,6 +77,7 @@ export default function Index() {
       await syncFlights(false);
       await loadLocalData();
       setIsFetching(false);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
     checkAndFetchFlights();
   }, []);
